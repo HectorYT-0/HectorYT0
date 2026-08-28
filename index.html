@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HectorYT | Official Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="#">Hector<span>YT</span></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#community">Community</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div id="user-profile" class="user-profile hidden">
+                <span id="username-display">Crafter</span>
+                <button id="logoutBtn" class="btn btn-small btn-red"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </div>
+            <button id="openAuthModal" class="btn btn-green"><i class="fa-solid fa-user"></i> Login</button>
+            <a href="https://www.youtube.com/@HectorYT_0" target="_blank" class="btn btn-red"><i class="fa-brands fa-youtube"></i> Subscribe</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content animated-hero">
+            <h1>Welcome to <span>HectorYT</span></h1>
+            <p>Your ultimate hub for Minecraft let's plays, builds, redstone contraptions, and live streams!</p>
+            <div class="hero-buttons">
+                <a href="https://www.youtube.com/@HectorYT_0" target="_blank" class="btn btn-red"><i class="fa-brands fa-youtube"></i> Watch Channel</a>
+                <a href="https://discord.gg/8JXuvgWR3f" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Join Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="pixel-box floating-box">
+            <h2>About The Channel</h2>
+            <p>I post Minecraft survival gameplay, building tutorials, and live streams regularly. Join the server community, drop a subscribe, and let's build something awesome together block by block!</p>
+        </div>
+    </section>
+
+    <section id="videos" class="videos">
+        <h2>Latest Content</h2>
+        <div class="video-grid" id="video-container">
+            <p>Loading latest videos...</p>
+        </div>
+    </section>
+
+    <section id="community" class="discord-section">
+        <div class="discord-card">
+            <i class="fa-brands fa-discord discord-icon pulse-animation"></i>
+            <h2>Join the HectorYT Discord Server!</h2>
+            <p>Connect with other crafters, share your builds, get update announcements, and hang out off-stream.</p>
+            <a href="https://discord.gg/8JXuvgWR3f" target="_blank" class="btn btn-discord-lg"><i class="fa-brands fa-discord"></i> Join Server Now</a>
+        </div>
+    </section>
+
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="modal-content pixel-box">
+            <button class="modal-close" id="closeAuthModal">&times;</button>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tabLogin">Login</button>
+                <button class="tab-btn" id="tabRegister">Register</button>
+            </div>
+
+            <div class="social-auth-container">
+                <button class="btn btn-social btn-mc" id="authMinecraft">
+                    <i class="fa-solid fa-cube"></i> Connect Minecraft
+                </button>
+                <button class="btn btn-social btn-yt" id="authYouTube">
+                    <i class="fa-brands fa-youtube"></i> Connect YouTube
+                </button>
+            </div>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email / Username</label>
+                    <input type="text" id="loginEmail" placeholder="Steve_Craft" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-green btn-full">Login</button>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="regUsername">Minecraft GamerTag</label>
+                    <input type="text" id="regUsername" placeholder="Alex_Builder" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="crafter@minecraft.net" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-green btn-full">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 HectorYT. All rights reserved.</p>
+        <div class="social-links">
+            <a href="https://www.youtube.com/@HectorYT_0" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://discord.gg/8JXuvgWR3f" target="_blank"><i class="fa-brands fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        /* Retro 8-Bit Web Audio Sound Effects */
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function playPixelClick() {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+            
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.04);
+        }
+
+        // Attach sound to all buttons, links, and inputs
+        document.querySelectorAll('a, button, input[type="submit"], .tab-btn').forEach(element => {
+            element.addEventListener('click', () => playPixelClick());
+        });
+
+        /* Modal Toggle & Tab Handling */
+        const authModal = document.getElementById('authModal');
+        const openAuthModal = document.getElementById('openAuthModal');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const tabLogin = document.getElementById('tabLogin');
+        const tabRegister = document.getElementById('tabRegister');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const userProfile = document.getElementById('user-profile');
+        const usernameDisplay = document.getElementById('username-display');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        openAuthModal.addEventListener('click', () => authModal.classList.remove('hidden'));
+        closeAuthModal.addEventListener('click', () => authModal.classList.add('hidden'));
+
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            loginForm.classList.remove('hidden');
+            registerForm.classList.add('hidden');
+        });
+
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            registerForm.classList.remove('hidden');
+            loginForm.classList.add('hidden');
+        });
+
+        /* Authentication Logic (Local Demo + OAuth Hooks) */
+        function loginUser(name) {
+            usernameDisplay.textContent = name;
+            userProfile.classList.remove('hidden');
+            openAuthModal.classList.add('hidden');
+            authModal.classList.add('hidden');
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('loginEmail').value;
+            loginUser(val || 'Crafter');
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('regUsername').value;
+            loginUser(val || 'Crafter');
+        });
+
+        document.getElementById('authMinecraft').addEventListener('click', () => {
+            loginUser('Steve_Xbox');
+        });
+
+        document.getElementById('authYouTube').addEventListener('click', () => {
+            loginUser('YT_Fan');
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            userProfile.classList.add('hidden');
+            openAuthModal.classList.remove('hidden');
+        });
+
+        /* YouTube Videos Fetcher */
+        const channelId = "UCBiUMOTsv2qcvbu2_i0VCzw";
+        const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+        fetch(apiUrl)
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('video-container');
+                container.innerHTML = '';
+
+                if (data.items && data.items.length > 0) {
+                    data.items.slice(0, 4).forEach(video => {
+                        const videoId = video.link.split('v=')[1];
+                        const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+                        const videoCard = document.createElement('div');
+                        videoCard.className = 'video-card';
+                        videoCard.innerHTML = `
+                            <div class="thumbnail" style="background: url('${thumbnailUrl}') center/cover no-repeat; height: 160px; margin-bottom: 15px;"></div>
+                            <h3>${video.title}</h3>
+                            <p>Uploaded: ${new Date(video.pubDate).toLocaleDateString()}</p>
+                            <a href="${video.link}" target="_blank" class="btn-link">Watch Video &rarr;</a>
+                        `;
+                        videoCard.addEventListener('click', () => playPixelClick());
+                        container.appendChild(videoCard);
+                    });
+                } else {
+                    container.innerHTML = '<p>No recent videos found.</p>';
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching videos:', error);
+                document.getElementById('video-container').innerHTML = '<p>Failed to load videos.</p>';
+            });
+    </script>
+</body>
+</html>

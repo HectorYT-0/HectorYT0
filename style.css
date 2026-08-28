@@ -1,0 +1,523 @@
+/* Pixel / Minecraft Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Press Start 2P', monospace;
+    scroll-behavior: smooth;
+    image-rendering: pixelated;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Reusable Minecraft Block Border Style */
+.pixel-box, .video-card, .discord-card {
+    border: 4px solid #000;
+    outline: 4px solid #3c3c3c;
+    box-shadow: inset -4px -4px 0px 0px #1a1a1a, inset 4px 4px 0px 0px #555555;
+}
+
+/* Header & Nav */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #1e1e1e;
+    border-bottom: 4px solid #3c3c3c;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a {
+    font-size: 16px;
+    color: #55FF55; /* Minecraft Green */
+    text-shadow: 2px 2px #00aa00;
+}
+
+.logo span {
+    color: #FF5555; /* Redstone Red */
+    text-shadow: 2px 2px #aa0000;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    transition: color 0.2s;
+    font-size: 10px;
+}
+
+nav ul li a:hover {
+    color: #FFFF55; /* Minecraft Yellow */
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2b2c3c;
+    padding: 6px 10px;
+    border: 2px solid #000;
+    color: #55FF55;
+    font-size: 9px;
+}
+
+/* Minecraft Button Style */
+.btn {
+    padding: 12px 16px;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 3px solid #000;
+    position: relative;
+    text-shadow: 2px 2px #000;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+.btn-small {
+    padding: 6px 8px;
+    font-size: 8px;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-red {
+    background-color: #aa0000;
+    color: #fff;
+    box-shadow: inset -3px -3px 0px 0px #550000, inset 3px 3px 0px 0px #ff5555;
+}
+
+.btn-red:hover {
+    background-color: #ff5555;
+}
+
+.btn-green {
+    background-color: #00aa00;
+    color: #fff;
+    box-shadow: inset -3px -3px 0px 0px #005500, inset 3px 3px 0px 0px #55ff55;
+}
+
+.btn-green:hover {
+    background-color: #55ff55;
+}
+
+.btn-discord {
+    background-color: #5555FF;
+    color: #fff;
+    box-shadow: inset -3px -3px 0px 0px #0000aa, inset 3px 3px 0px 0px #9999ff;
+}
+
+.btn-discord:hover {
+    background-color: #7777FF;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(18,18,18,1) 100%), 
+                url('https://images.unsplash.com/photo-1627856013091-fed6e4e30025?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px #000;
+}
+
+.hero-content h1 span {
+    color: #55FF55;
+}
+
+.hero-content p {
+    font-size: 11px;
+    color: #aaaaaa;
+    margin-bottom: 30px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px #000;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Animations */
+.animated-hero {
+    animation: fadeInDown 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-box {
+    animation: float 4s ease-in-out infinite;
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* About Section */
+.about {
+    padding: 80px 8%;
+    background-color: #2c1b0e;
+    background-image: repeating-linear-gradient(45deg, #23150b 0, #23150b 15px, #2c1b0e 0, #2c1b0e 30px);
+}
+
+.about .pixel-box {
+    background-color: #3a2717;
+    padding: 40px;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #FFFF55;
+}
+
+.about p {
+    color: #dddddd;
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 10px;
+}
+
+/* Videos Section */
+.videos {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #121212;
+}
+
+.videos h2 {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: #55FF55;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.video-card {
+    background-color: #222222;
+    padding: 15px;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: #55FF55;
+}
+
+.thumbnail {
+    border: 2px solid #000;
+}
+
+.video-card h3 {
+    font-size: 11px;
+    margin-bottom: 12px;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+.video-card p {
+    color: #888888;
+    font-size: 8px;
+    margin-bottom: 15px;
+}
+
+.btn-link {
+    color: #FFFF55;
+    font-size: 9px;
+}
+
+.btn-link:hover {
+    color: #55FF55;
+}
+
+/* Discord Section */
+.discord-section {
+    padding: 80px 8%;
+    background-color: #1a1a24;
+}
+
+.discord-card {
+    background: #2b2c3c;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.discord-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #5555FF;
+    display: inline-block;
+}
+
+.discord-card h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.discord-card p {
+    margin-bottom: 25px;
+    color: #aaaaaa;
+    font-size: 10px;
+}
+
+.btn-discord-lg {
+    background-color: #5555FF;
+    color: #ffffff;
+    padding: 15px 25px;
+    font-size: 10px;
+    border: 3px solid #000;
+    box-shadow: inset -3px -3px 0px 0px #0000aa, inset 3px 3px 0px 0px #9999ff;
+    display: inline-block;
+}
+
+.btn-discord-lg:hover {
+    background-color: #7777FF;
+}
+
+/* Modal Authentication Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background-color: #1e1e1e;
+    width: 90%;
+    max-width: 440px;
+    padding: 30px;
+    position: relative;
+    animation: modalPop 0.3s ease-out;
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #ff5555;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: #121212;
+    color: #888888;
+    border: 2px solid #000;
+    cursor: pointer;
+    font-size: 9px;
+}
+
+.tab-btn.active {
+    background: #3c3c3c;
+    color: #FFFF55;
+    border-color: #55FF55;
+}
+
+.social-auth-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-social {
+    width: 100%;
+    font-size: 9px;
+}
+
+.btn-mc {
+    background-color: #388e3c;
+    color: #fff;
+    box-shadow: inset -3px -3px 0px 0px #1b5e20, inset 3px 3px 0px 0px #81c784;
+}
+
+.btn-yt {
+    background-color: #cc0000;
+    color: #fff;
+    box-shadow: inset -3px -3px 0px 0px #770000, inset 3px 3px 0px 0px #ff6666;
+}
+
+.auth-divider {
+    text-align: center;
+    border-bottom: 2px solid #3c3c3c;
+    line-height: 0.1em;
+    margin: 20px 0;
+    font-size: 8px;
+    color: #888;
+}
+
+.auth-divider span {
+    background: #1e1e1e;
+    padding: 0 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 8px;
+    margin-bottom: 6px;
+    color: #aaaaaa;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    background: #121212;
+    border: 2px solid #3c3c3c;
+    color: #ffffff;
+    font-size: 9px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #55FF55;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+footer {
+    padding: 20px 8%;
+    background-color: #080808;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-top: 4px solid #3c3c3c;
+    font-size: 9px;
+}
+
+.social-links a {
+    font-size: 16px;
+    margin-left: 15px;
+    color: #aaaaaa;
+}
+
+.social-links a:hover {
+    color: #55FF55;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul {
+        gap: 10px;
+    }
+    nav ul li {
+        margin: 0 5px;
+    }
+    .hero-content h1 {
+        font-size: 16px;
+    }
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
